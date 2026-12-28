@@ -35,7 +35,7 @@ static ccHSVValue toHSV(ccColor3B c) {
 class ImagePopup : public Popup {
 protected:
     LevelEditorLayer* m_editor = nullptr;
-    async::TaskHolder<Result<std::optional<std::filesystem::path>>> m_pick;
+    async::TaskHolder<Result<std::optional<asp::fs::Path>>> m_pick;
     std::vector<unsigned char> m_rgba;
     int m_w = 0, m_h = 0;
     int m_res = 3, m_levels = 2, m_size = 2;
@@ -162,8 +162,8 @@ protected:
         this->refresh();
     }
 
-    void load(std::filesystem::path const& path) {
-        auto read = file::readBinary(path);
+    void load(asp::fs::Path const& path) {
+        auto read = file::readBinary(path.string());
         if (!read) return m_info->setString("No pude leer el archivo");
         auto data = read.unwrap();
         auto img = new CCImage();
@@ -186,7 +186,7 @@ protected:
     void onPick(CCObject*) {
         m_pick.spawn(
             file::pick(file::PickMode::OpenFile, {}),
-            [this](Result<std::optional<std::filesystem::path>> result) {
+            [this](Result<std::optional<asp::fs::Path>> result) {
                 if (!result) return;
                 auto opt = result.unwrap();
                 if (opt) this->load(opt.value());
