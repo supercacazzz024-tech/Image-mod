@@ -1,0 +1,10 @@
+{
+  "geode": "6.2.0",
+  "gd": { "android": "2.2091" },
+  "id": "miusuario.image-import",
+  "name": "Image Import",
+  "version": "v1.0.0",
+  "developer": "MiUsuario",
+  "description": "Convierte imagenes en objetos desde el editor. Codigo hecho con IA.",
+  "resources": { "sprites": ["img-button.png"] }
+}
